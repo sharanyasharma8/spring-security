@@ -510,6 +510,34 @@ public class OAuth2TokenExchangeAuthenticationProviderTests {
 	}
 
 	@Test
+	public void authenticateWhenCustomAuthenticationValidatorThenInvokeWithTokenExchangeContext() {
+		RegisteredClient registeredClient = TestRegisteredClients.registeredClient()
+			.authorizationGrantType(AuthorizationGrantType.TOKEN_EXCHANGE)
+			.build();
+		OAuth2TokenExchangeAuthenticationToken authentication = createDelegationRequest(registeredClient);
+		TestingAuthenticationToken userPrincipal = new TestingAuthenticationToken("user", null, "ROLE_USER");
+		OAuth2Authorization subjectAuthorization = TestOAuth2Authorizations.authorization(registeredClient)
+			.token(createAccessToken(SUBJECT_TOKEN))
+			.attribute(Principal.class.getName(), userPrincipal)
+			.build();
+		given(this.authorizationService.findByToken(anyString(), any(OAuth2TokenType.class)))
+			.willReturn(subjectAuthorization);
+		OAuth2AccessToken accessToken = createAccessToken("token-value");
+		given(this.tokenGenerator.generate(any(OAuth2TokenContext.class))).willReturn(accessToken);
+
+		this.authenticationProvider.setAuthenticationValidator((context) -> {
+			assertThat(context.getAuthentication()).isSameAs(authentication);
+			assertThat(context.getRegisteredClient()).isSameAs(registeredClient);
+			assertThat(context.getSubjectAuthorization()).isSameAs(subjectAuthorization);
+			assertThat(context.getActorAuthorization()).isNull();
+		});
+
+		this.authenticationProvider.authenticate(authentication);
+
+		verify(this.tokenGenerator).generate(any(OAuth2TokenContext.class));
+	}
+
+	@Test
 	public void authenticateWhenNoActorTokenAndValidTokenExchangeThenReturnAccessTokenForImpersonation() {
 		RegisteredClient registeredClient = TestRegisteredClients.registeredClient()
 			.authorizationGrantType(AuthorizationGrantType.TOKEN_EXCHANGE)
