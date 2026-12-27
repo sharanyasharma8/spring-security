@@ -75,7 +75,8 @@ public final class OAuth2TokenExchangeAuthenticationProvider implements Authenti
 
 	private final OAuth2TokenGenerator<? extends OAuth2Token> tokenGenerator;
 
-	private Consumer<OAuth2TokenExchangeAuthenticationContext> authenticationValidator = OAuth2TokenExchangeAuthenticationValidator.DEFAULT_SCOPE_VALIDATOR;
+	private Consumer<OAuth2TokenExchangeAuthenticationContext> authenticationValidator =
+			OAuth2TokenExchangeAuthenticationValidator.DEFAULT_SCOPE_VALIDATOR;
 
 	/**
 	 * Constructs an {@code OAuth2TokenExchangeAuthenticationProvider} using the provided
