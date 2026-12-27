@@ -97,6 +97,9 @@ public final class OAuth2TokenExchangeAuthenticationContext implements OAuth2Aut
 	private static final class ActorAuthorization {
 	}
 
+	/**
+	 * A builder for {@link OAuth2TokenExchangeAuthenticationContext}.
+	 */
 	public static final class Builder extends AbstractBuilder<OAuth2TokenExchangeAuthenticationContext, Builder> {
 
 		private Builder(OAuth2TokenExchangeAuthenticationToken authentication) {
