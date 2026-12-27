@@ -16,6 +16,7 @@ import org.springframework.security.oauth2.server.authorization.client.Registere
 /**
  * Validators for OAuth 2.0 Token Exchange Grant requests.
  *
+ * @author Sharanya Sharma
  * @since 7.3
  * @see OAuth2TokenExchangeAuthenticationContext
  * @see OAuth2TokenExchangeAuthenticationProvider#setAuthenticationValidator
@@ -26,14 +27,16 @@ public final class OAuth2TokenExchangeAuthenticationValidator {
 	 * Validates that the effective requested scopes are registered for the client.
 	 * This preserves the default token exchange scope validation behavior.
 	 */
-	public static final Consumer<OAuth2TokenExchangeAuthenticationContext> DEFAULT_SCOPE_VALIDATOR = OAuth2TokenExchangeAuthenticationValidator::validateClientScopes;
+	public static final Consumer<OAuth2TokenExchangeAuthenticationContext> DEFAULT_SCOPE_VALIDATOR =
+			OAuth2TokenExchangeAuthenticationValidator::validateClientScopes;
 
 	/**
 	 * Validates that requested scopes are a subset of the subject authorization scopes.
 	 * This can be composed with {@link #DEFAULT_SCOPE_VALIDATOR} when a deployment
 	 * requires exchanged tokens to retain the subject token's scope restrictions.
 	 */
-	public static final Consumer<OAuth2TokenExchangeAuthenticationContext> SUBJECT_SCOPE_VALIDATOR = OAuth2TokenExchangeAuthenticationValidator::validateSubjectScopes;
+	public static final Consumer<OAuth2TokenExchangeAuthenticationContext> SUBJECT_SCOPE_VALIDATOR =
+			OAuth2TokenExchangeAuthenticationValidator::validateSubjectScopes;
 
 	private OAuth2TokenExchangeAuthenticationValidator() {
 	}
