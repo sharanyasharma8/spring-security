@@ -11,6 +11,7 @@ import java.util.Map;
 
 import org.jspecify.annotations.Nullable;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.server.authorization.OAuth2Authorization;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
 import org.springframework.util.Assert;
@@ -50,9 +51,7 @@ public final class OAuth2TokenExchangeAuthenticationContext implements OAuth2Aut
 	 * @return the token exchange authentication request
 	 */
 	public OAuth2TokenExchangeAuthenticationToken getAuthentication() {
-		OAuth2TokenExchangeAuthenticationToken authentication = get(OAuth2TokenExchangeAuthenticationToken.class);
-		Assert.notNull(authentication, "authentication cannot be null");
-		return authentication;
+		return OAuth2AuthenticationContext.super.getAuthentication();
 	}
 
 	/**
@@ -140,7 +139,7 @@ public final class OAuth2TokenExchangeAuthenticationContext implements OAuth2Aut
 		 */
 		@Override
 		public OAuth2TokenExchangeAuthenticationContext build() {
-			Assert.notNull(get(OAuth2TokenExchangeAuthenticationToken.class), "authentication cannot be null");
+			Assert.notNull(get(Authentication.class), "authentication cannot be null");
 			Assert.notNull(get(RegisteredClient.class), "registeredClient cannot be null");
 			Assert.notNull(get(SubjectAuthorization.class), "subjectAuthorization cannot be null");
 			return new OAuth2TokenExchangeAuthenticationContext(getContext());
